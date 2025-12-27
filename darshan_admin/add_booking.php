@@ -1,0 +1,1 @@
+<?php include 'sidebar.php'; ?><div class='content'><h2>Add Booking</h2></div></body></html>

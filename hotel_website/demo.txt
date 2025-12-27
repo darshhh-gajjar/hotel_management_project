@@ -1,0 +1,51 @@
+    // SIGNUP (LOGIN PAGE)
+            case "/signup":
+
+                if (isset($_POST["submit"])) {
+
+                    $email = $_POST["email"];
+                    $password = md5($_POST["password"]);
+
+                    $where = array(
+                        "email" => $email,
+                        "password" => $password
+                    );
+
+                    $run = $this->select_where("customers", $where);
+
+                    if ($run->num_rows == 1) {
+                        echo "<script>alert('Login Success'); window.location='index';</script>";
+                    } else {
+                        echo "<script>alert('Invalid Email or Password');</script>";
+                    }
+                }
+
+                include_once("signup.php");
+            break;
+
+            // REGISTER (DATABASE INSERT)
+            case "/register":
+
+                if (isset($_POST["submit"])) {
+
+                    $arr = array(
+                        "full_name" => $_POST["full_name"],
+                        "username"  => $_POST["username"],
+                        "email"     => $_POST["email"],
+                        "phone"     => $_POST["phone"],
+                        "gender"    => $_POST["gender"],
+                        "address"   => $_POST["address"],
+                        "password"  => md5($_POST["password"])
+                    );
+
+                    $run = $this->insert("customers", $arr);
+
+                    if ($run) {
+                        echo "<script>alert('Registration Successful'); window.location='signup';</script>";
+                    } else {
+                        echo "<script>alert('Registration Failed');</script>";
+                    }
+                }
+
+                include_once("register.php");
+            break;
